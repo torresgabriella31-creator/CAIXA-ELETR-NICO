@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let saldo = 0;
+        let sair = false
+while (!sair) {
+    let opcao = prompt("Bem-vindo ao Caixa Eletrônico!\nEscolha uma opção:\n1. Depositar\n2. Sacar\n3. Ver Saldo\n4. Sair");
+
+    if (opcao === 4) {
+        alert("Operação cancelada.");
+        sair = true;
+    } else if(opcao == 1){
+        let valor = prompt("Digite o valor a ser depositado:");
+        saldo = saldo + parseFloat(valor);
+    alert("deposito realizado com sucesso");
+    } else if(opcao == 2){
+        let valor = prompt("Digite o valor a ser sacado:");
+        if(parseFloat(valor) > saldo){
+            alert("Saldo insuficiente");
+        } else {
+            saldo = saldo - parseFloat(valor);
+            alert("Saque realizado com sucesso");
+        }
+    } else if(opcao == 3){
+        alert("Seu saldo é: " + saldo);
+    } else {
+        alert("Opção inválida. Tente novamente.");
+    }
+
+}
+
+</script>
+</body>
+</html>
